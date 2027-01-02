@@ -21,7 +21,7 @@
 mkdir -p config/site
 echo '<h1>Hello from Caddy</h1>' > config/site/index.html
 docker run -d --name caddy --restart unless-stopped \
-  -p 8080:8080 \
+  -p 127.0.0.1:8080:8080 \
   -e PUID="$(id -u)" -e PGID="$(id -g)" -e TZ=Etc/UTC \
   -v "$PWD/config:/config" \
   ghcr.io/edbfi/caddy:release
@@ -32,7 +32,7 @@ Open <http://localhost:8080> to see the welcome page. To serve your own instead:
 1. In `config/Caddyfile`, change `root * /app/www` to `root * /config/site`.
 2. Run `docker restart caddy` and reload the page.
 
-**For a real domain,** run `docker rm -f caddy`, then repeat only the `docker run` command with `-p 80:8080 -p 443:8443`. Your `config` is kept. Adapt the example at the end of the Caddyfile.
+**For a real domain,** adapt the example at the end of the Caddyfile. Then run `docker rm -f caddy` and repeat only the `docker run` command, with `-p 80:8080 -p 443:8443` as its ports. Your `config` is kept.
 
 **Sites you add are open to everyone.** `import block_world`, used by the welcome site, rejects public addresses, but don't rely on it alone: Docker can make outside visitors look private, especially over IPv6.
 
